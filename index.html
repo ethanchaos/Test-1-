@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Permissions Test</title>
+</head>
+<body>
+  <h2>Test Permissions: Location, Camera, Microphone</h2>
+
+  <button onclick="getLocation()">Get Location</button>
+  <p id="locationOutput"></p>
+
+  <button onclick="getMedia()">Access Camera & Microphone</button>
+  <video id="video" width="320" height="240" autoplay></video>
+  <p id="mediaOutput"></p>
+
+<script>
+  // Location
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('locationOutput').textContent = 
+            `Latitude: ${pos.coords.latitude}, Longitude: ${pos.coords.longitude}`;
+        },
+        err => {
+          document.getElementById('locationOutput').textContent = 'Location error: ' + err.message;
+        }
+      );
+    } else {
+      document.getElementById('locationOutput').textContent = 'Geolocation not supported';
+    }
+  }
+
+  // Camera & Microphone
+  function getMedia() {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+        .then(stream => {
+          document.getElementById('video').srcObject = stream;
+          document.getElementById('mediaOutput').textContent = 'Camera & Microphone granted!';
+        })
+        .catch(err => {
+          document.getElementById('mediaOutput').textContent = 'Permission denied or error: ' + err.message;
+        });
+    } else {
+      document.getElementById('mediaOutput').textContent = 'Media devices not supported';
+    }
+  }
+</script>
+</body>
+</html>
